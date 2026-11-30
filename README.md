@@ -315,6 +315,39 @@ nohup bash scripts/paper_forward_loop.sh > evidence/paper_forward.log 2>&1 &
 
 ---
 
+## 🤖 Automatización con GitHub Actions
+
+El proyecto incluye workflows automáticos en `.github/workflows/`:
+
+| Workflow | Frecuencia | Qué hace |
+|----------|------------|----------|
+| `daily-evidence-analysis.yml` | Diario 06:00 UTC | Ejecuta `scripts/analizar_evidencia.py` y sube log como artifact |
+| `weekly-summary.yml` | Lunes 08:00 UTC | Genera resumen semanal y crea issue con métricas |
+| `daily-paper-forward.yml` | Diario 06:05 UTC | **Requiere self-hosted runner** - ejecuta el bucle paper-forward contra backend local |
+
+### Configurar self-hosted runner para paper-forward
+
+1. **En tu máquina** (donde corre el backend + DB):
+   ```bash
+   # En el repo → Settings → Actions → Runners → New self-hosted runner
+   # Sigue las instrucciones de GitHub para instalar el runner
+   ./config.sh --url https://github.com/haimerb/botbinance --token <TOKEN>
+   ./run.sh
+   ```
+
+2. **Secrets necesarios** (Settings → Secrets → Actions):
+   | Secret | Valor |
+   |--------|-------|
+   | `JWT_SECRET` | Tu `JWT_SECRET` del `.env` |
+   | `BOTBINANCE_USER_ID` | `1` (o tu user ID) |
+   | `BOTBINANCE_EMAIL` | `hbarbetti.ing@gmail.com` |
+
+3. **Verifica** que el backend esté corriendo en `localhost:8000` antes de que el workflow se ejecute.
+
+> **Nota:** Si no quieres self-hosted runner, puedes ejecutar manualmente `nohup bash scripts/paper_forward_loop.sh > evidence/paper_forward.log 2>&1 &` en tu máquina.
+
+---
+
 ## ✅ Tests
 
 ```bash

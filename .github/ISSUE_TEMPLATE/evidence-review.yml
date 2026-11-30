@@ -1,0 +1,59 @@
+name: 📊 Revisión de Evidencia
+description: Plantilla para revisar evidencia acumulada antes de pasar a DRY_RUN=false
+title: "[EVIDENCE] Revisión semanal - {{ date }}"
+labels: ["evidence", "review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Checklist de umbrales para DRY_RUN=false
+        
+        Ejecuta `python scripts/analizar_evidencia.py` y pega el resultado aquí.
+  
+  - type: textarea
+    id: analysis-output
+    attributes:
+      label: Salida de analizar_evidencia.py
+      description: Copia y pega la salida completa del script
+      render: text
+      placeholder: |
+        ============================================================
+        ANALISIS DE EVIDENCIA PAPER-FORWARD
+        ============================================================
+        Total snapshots:     150
+        ...
+  
+  - type: checkboxes
+    id: thresholds
+    attributes:
+      label: Umbrales cumplidos
+      options:
+        - label: Drawdown < 5%
+          required: true
+        - label: Slippage < 3 bps
+          required: true
+        - label: Fills ≥ 20
+          required: true
+        - label: Días ≥ 7
+          required: true
+        - label: Errores = 0
+          required: true
+  
+  - type: dropdown
+    id: decision
+    attributes:
+      label: Decisión
+      description: ¿Pasamos a DRY_RUN=false?
+      options:
+        - "Sí, todos los umbrales OK - proceder con migración"
+        - "No, esperar más datos"
+        - "Revisar umbrales (ajustar criterios)"
+    validations:
+      required: true
+  
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notas adicionales
+      description: Observaciones, condiciones de mercado, ajustes necesarios
+      placeholder: "Ej: Mercado lateral esta semana, drawdown estable..."
