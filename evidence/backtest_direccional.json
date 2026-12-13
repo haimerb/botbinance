@@ -1,0 +1,84 @@
+{
+  "timestamp": "2026-12-12T19:28:49.726487",
+  "config": {
+    "symbols": [
+      "BTCUSDT"
+    ],
+    "interval": "1h",
+    "limit": 1000,
+    "folds": 4,
+    "trailing": false,
+    "commission_pct": 0.001,
+    "slippage_pct": 0.0005,
+    "use_testnet": true
+  },
+  "results": {
+    "BTCUSDT": {
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "folds": 4,
+      "trailing": false,
+      "commission_pct": 0.001,
+      "slippage_pct": 0.0005,
+      "folds_completed": 4,
+      "profit_factor_avg": 0.5,
+      "profit_factor_min": 0.5,
+      "max_drawdown_avg_pct": 0.01,
+      "max_drawdown_max_pct": 0.02,
+      "sharpe_avg": 0.49275,
+      "beats_buy_hold_count": 2,
+      "beats_buy_hold_pct": 50.0,
+      "fold_results": [
+        {
+          "fold": 1,
+          "test_start": "2026-12-04 03:00:00",
+          "test_end": "2026-12-04 22:00:00",
+          "return_pct": 0.0,
+          "sharpe": 0.0,
+          "max_dd_pct": 0.0,
+          "win_rate": 0.0,
+          "trades": 0,
+          "buy_hold_return_pct": -11.91,
+          "beats_buy_hold": true
+        },
+        {
+          "fold": 2,
+          "test_start": "2026-12-06 19:00:00",
+          "test_end": "2026-12-07 14:00:00",
+          "return_pct": 0.0,
+          "sharpe": 0.429,
+          "max_dd_pct": 0.02,
+          "win_rate": 50.0,
+          "trades": 2,
+          "buy_hold_return_pct": -0.54,
+          "beats_buy_hold": true
+        },
+        {
+          "fold": 3,
+          "test_start": "2026-12-09 11:00:00",
+          "test_end": "2026-12-10 06:00:00",
+          "return_pct": 0.0,
+          "sharpe": 0.304,
+          "max_dd_pct": 0.02,
+          "win_rate": 50.0,
+          "trades": 2,
+          "buy_hold_return_pct": 0.21,
+          "beats_buy_hold": false
+        },
+        {
+          "fold": 4,
+          "test_start": "2026-12-12 03:00:00",
+          "test_end": "2026-12-13 00:00:00",
+          "return_pct": 0.0,
+          "sharpe": 1.238,
+          "max_dd_pct": 0.0,
+          "win_rate": 100.0,
+          "trades": 1,
+          "buy_hold_return_pct": 0.29,
+          "beats_buy_hold": false
+        }
+      ]
+    }
+  },
+  "all_gates_passed": false
+}
