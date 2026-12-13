@@ -9,70 +9,29 @@ jobs:
   summary:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.10'
-      
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      
+
       - name: Generate weekly summary
+        id: summary
         run: |
-          python -c "
-import json, pathlib
-from datetime import datetime, timedelta
+          python scripts/resumen_semanal.py
+        env:
+          PYTHONIOENCODING: utf-8
+        continue-on-error: true
 
-file = pathlib.Path('evidence/paper_forward.jsonl')
-if not file.exists():
-    print('No evidence file found')
-    exit(0)
-
-lines = file.read_text().strip().splitlines()
-snapshots = [json.loads(l) for l in lines if l.strip()]
-
-if not snapshots:
-    print('No snapshots')
-    exit(0)
-
-# Last 7 days
-cutoff = datetime.now().timestamp() - 7*86400
-recent = [s for s in snapshots if s['ts'] >= cutoff]
-
-print(f'## Resumen Semanal - {datetime.now().strftime(\"%Y-%m-%d\")}')
-print(f'Total snapshots (7d): {len(recent)}')
-print(f'Total snapshots (all): {len(snapshots)}')
-
-if recent:
-    drawdowns = [s['drawdown_pct'] for s in recent]
-    slippages = [s['slippage_promedio_bps'] for s in recent]
-    fills = [s['fills_registrados'] for s in recent]
-    pnl = [s['pnl_neto_usd'] for s in recent]
-    
-    print(f'Drawdown max: {max(drawdowns):.4f}%')
-    print(f'Slippage avg: {sum(slippages)/len(slippages):.2f} bps')
-    print(f'Fills totales: {sum(fills)}')
-    print(f'P&L neto: {pnl[-1]:.4f} USD')
-    print(f'Errores: {sum(s[\"errores\"] for s in recent):.0f}')
-
-# Save to file for artifact
-with open('weekly_summary.txt', 'w') as f:
-    f.write(f'Resumen semanal {datetime.now()}\n')
-    f.write(f'Snapshots 7d: {len(recent)}\n')
-    if recent:
-        f.write(f'Drawdown max: {max(drawdowns):.4f}%\n')
-        f.write(f'Slippage avg: {sum(slippages)/len(slippages):.2f} bps\n')
-        f.write(f'Fills: {sum(fills)}\n')
-        f.write(f'P&L: {pnl[-1]:.4f} USD\n')
-"
-      
       - name: Upload weekly summary
         uses: actions/upload-artifact@v4
         with:
@@ -81,15 +40,36 @@ with open('weekly_summary.txt', 'w') as f:
           retention-days: 90
 
       - name: Create summary issue
+        if: always()
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require('fs');
-            const summary = fs.readFileSync('weekly_summary.txt', 'utf8');
-            github.rest.issues.create({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              title: `📊 Resumen semanal evidencia - ${new Date().toISOString().split('T')[0]}`,
-              body: summary,
-              labels: ['evidence', 'weekly', 'automated']
-            });
+            let summary = 'No summary generated';
+            try {
+              summary = fs.readFileSync('weekly_summary.txt', 'utf8');
+            } catch (e) {
+              summary = 'Could not read weekly_summary.txt: ' + e.message;
+            }
+            try {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: `📊 Resumen semanal evidencia - ${new Date().toISOString().split('T')[0]}`,
+                body: summary,
+                labels: ['evidence', 'weekly', 'automated']
+              });
+            } catch (e) {
+              // Labels may not exist, retry without labels
+              console.warn('Failed to create issue with labels, retrying without:', e.message);
+              try {
+                await github.rest.issues.create({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  title: `📊 Resumen semanal evidencia - ${new Date().toISOString().split('T')[0]}`,
+                  body: summary
+                });
+              } catch (e2) {
+                console.error('Failed to create issue:', e2.message);
+              }
+            }

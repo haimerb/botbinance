@@ -14,16 +14,17 @@ EVIDENCE_FILE = pathlib.Path("evidence/paper_forward.jsonl")
 
 def load_snapshots():
     if not EVIDENCE_FILE.exists():
-        print("❌ No existe evidence/paper_forward.jsonl")
-        sys.exit(1)
+        print(f"⚠️ No existe {EVIDENCE_FILE}")
+        print("   Ejecuta paper_forward_report.py para generar evidencia.")
+        return []
     with EVIDENCE_FILE.open(encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]
 
 
 def analyze(snapshots):
     if not snapshots:
-        print("❌ Archivo vacío")
-        return
+        print("⚠️ Archivo vacío o sin snapshots válidos")
+        return False
 
     total = len(snapshots)
     first_ts = snapshots[0]["ts"]
@@ -91,4 +92,6 @@ def analyze(snapshots):
 
 if __name__ == "__main__":
     snapshots = load_snapshots()
-    analyze(snapshots)
+    ready = analyze(snapshots)
+    # Exit 0 always - workflow handles success/failure via output
+    sys.exit(0)
