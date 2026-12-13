@@ -77,3 +77,10 @@ ML_CONFIDENCE_THRESHOLD = 0.55
 BALANCE_ALLOCATION_PCT = 100
 
 MODEL_PATH = "src/models/trained_model.pkl"
+
+# Risk Manager strict params (env vars con defaults conservadores)
+RISK_STOP_LOSS_SERVER = os.getenv("RISK_STOP_LOSS_SERVER", "true").lower() == "true"
+RISK_MAX_POSITION_PCT = float(os.getenv("RISK_MAX_POSITION_PCT", "2.0"))  # % capital por trade
+RISK_MAX_DD_DAILY_PCT = float(os.getenv("RISK_MAX_DD_DAILY_PCT", "1.5"))  # % DD diario max
+RISK_MAX_CONSECUTIVE_LOSSES = int(os.getenv("RISK_MAX_CONSECUTIVE_LOSSES", "3"))  # pérdidas consecutivas max
+RISK_CAPITAL_TOTAL = float(os.getenv("RISK_CAPITAL_TOTAL", "10.0"))  # capital total USD

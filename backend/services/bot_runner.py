@@ -340,7 +340,7 @@ class BotRunner:
                 levels.append((float(pct), float(frac)))
         return levels
 
-    def _build_risk_manager(self, symbol: str, cfg: dict, atr: float = None) -> RiskManager:
+    def _build_risk_manager(self, symbol: str, cfg: dict, atr: float = None, executor=None) -> RiskManager:
         """Crea un RiskManager con la configuración del usuario (no con defaults)."""
         base_sl = cfg.get("stop_loss_pct", 0.02)
         base_tp = cfg.get("take_profit_pct", 0.03)
@@ -349,6 +349,8 @@ class BotRunner:
             base_tp = min(max(atr * 3, 0.02), 0.08)
 
         rm = RiskManager(
+            trade_executor=executor,
+            symbol=symbol,
             stop_loss_pct=base_sl,
             take_profit_pct=base_tp,
             max_position_size=cfg.get("max_position_size", 0.01),
@@ -387,10 +389,11 @@ class BotRunner:
             pass
         return qty
 
-    def _get_or_create_risk_manager(self, symbol: str, cfg: dict, df=None) -> RiskManager:
+    def _get_or_create_risk_manager(self, symbol: str, cfg: dict, executor, df=None) -> RiskManager:
         """Obtiene el RiskManager del símbolo, creándolo desde la config si falta.
 
         Aplica stop-loss dinámico si ai_stop_loss_enabled y hay atr_ratio.
+        Pasa el executor para stops server-side.
         """
         atr = None
         if df is not None and "atr_ratio" in getattr(df, "columns", []):
@@ -401,7 +404,7 @@ class BotRunner:
 
         rm = self._risk_managers.get(symbol)
         if not rm:
-            rm = self._build_risk_manager(symbol, cfg, atr)
+            rm = self._build_risk_manager(symbol, cfg, atr, executor)
             self._risk_managers[symbol] = rm
         elif cfg.get("ai_stop_loss_enabled", False) and atr is not None:
             rm.set_dynamic_levels(min(max(atr * 1.5, 0.01), 0.05), min(max(atr * 3, 0.02), 0.08))
@@ -491,7 +494,7 @@ class BotRunner:
                     record_signal(sym, enh_sig)
                     record_ml_prediction(sym, ml_sig)
                     qty = self.config.get("trade_quantity", TRADE_QUANTITY)
-                    rm = self._get_or_create_risk_manager(sym, self.config)
+                    rm = self._get_or_create_risk_manager(sym, self.config, None)
                     self._mock_trade_logic(sym, price, consensus, qty)
 
                     if rm and rm.has_position():
@@ -633,7 +636,7 @@ class BotRunner:
                         if len(hist) > 60:
                             del hist[:-60]
 
-                    rm = self._get_or_create_risk_manager(sym, cfg, df)
+                    rm = self._get_or_create_risk_manager(sym, cfg, executor, df)
 
                     base_qty = cfg.get("trade_quantity", TRADE_QUANTITY)
                     confidences = {}
