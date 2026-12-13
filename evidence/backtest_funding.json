@@ -1,0 +1,484 @@
+{
+  "timestamp": "2026-12-12T19:35:01.250019",
+  "result": {
+    "summary": {
+      "folds": 12,
+      "winning_folds": 8,
+      "beats_classic_folds": 0,
+      "simple_net_pnl": -1.1536,
+      "classic_net_pnl": -0.1534,
+      "gate_net_pnl": -0.1534,
+      "delta_net_pnl": 1.0002,
+      "gate_trades": 2,
+      "accepted": false
+    },
+    "folds": [
+      {
+        "symbol": "BTCUSDT",
+        "fold": 0,
+        "train_end": 90,
+        "test_start": 90,
+        "test_end": 135,
+        "simple": {
+          "trades": 5,
+          "funding_pnl": 0.2821,
+          "entry_cost": 0.2,
+          "exit_cost": 0.2,
+          "basis_cost": 0.0268,
+          "net_pnl": -0.1447,
+          "roi_pct": -0.1447,
+          "max_drawdown_pct": 0.0
+        },
+        "classic": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        },
+        "full": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        }
+      },
+      {
+        "symbol": "BTCUSDT",
+        "fold": 1,
+        "train_end": 135,
+        "test_start": 135,
+        "test_end": 180,
+        "simple": {
+          "trades": 5,
+          "funding_pnl": 0.4095,
+          "entry_cost": 0.2,
+          "exit_cost": 0.2,
+          "basis_cost": 0.0,
+          "net_pnl": 0.0095,
+          "roi_pct": 0.0095,
+          "max_drawdown_pct": 0.0
+        },
+        "classic": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        },
+        "full": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        }
+      },
+      {
+        "symbol": "BTCUSDT",
+        "fold": 2,
+        "train_end": 180,
+        "test_start": 180,
+        "test_end": 225,
+        "simple": {
+          "trades": 6,
+          "funding_pnl": 0.2262,
+          "entry_cost": 0.24,
+          "exit_cost": 0.24,
+          "basis_cost": 0.0709,
+          "net_pnl": -0.3247,
+          "roi_pct": -0.3247,
+          "max_drawdown_pct": 0.0
+        },
+        "classic": {
+          "trades": 1,
+          "funding_pnl": 0.01,
+          "entry_cost": 0.04,
+          "exit_cost": 0.04,
+          "basis_cost": 0.0,
+          "net_pnl": -0.07,
+          "roi_pct": -0.07,
+          "max_drawdown_pct": 0.0
+        },
+        "full": {
+          "trades": 1,
+          "funding_pnl": 0.01,
+          "entry_cost": 0.04,
+          "exit_cost": 0.04,
+          "basis_cost": 0.0,
+          "net_pnl": -0.07,
+          "roi_pct": -0.07,
+          "max_drawdown_pct": 0.0
+        }
+      },
+      {
+        "symbol": "BTCUSDT",
+        "fold": 3,
+        "train_end": 225,
+        "test_start": 225,
+        "test_end": 270,
+        "simple": {
+          "trades": 7,
+          "funding_pnl": 0.2064,
+          "entry_cost": 0.28,
+          "exit_cost": 0.28,
+          "basis_cost": 0.0026,
+          "net_pnl": -0.3561,
+          "roi_pct": -0.3561,
+          "max_drawdown_pct": 11517.6983
+        },
+        "classic": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        },
+        "full": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        }
+      },
+      {
+        "symbol": "ETHUSDT",
+        "fold": 0,
+        "train_end": 90,
+        "test_start": 90,
+        "test_end": 135,
+        "simple": {
+          "trades": 5,
+          "funding_pnl": 0.3231,
+          "entry_cost": 0.2,
+          "exit_cost": 0.2,
+          "basis_cost": 0.0008,
+          "net_pnl": -0.0777,
+          "roi_pct": -0.0777,
+          "max_drawdown_pct": 0.0
+        },
+        "classic": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        },
+        "full": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        }
+      },
+      {
+        "symbol": "ETHUSDT",
+        "fold": 1,
+        "train_end": 135,
+        "test_start": 135,
+        "test_end": 180,
+        "simple": {
+          "trades": 5,
+          "funding_pnl": 0.2486,
+          "entry_cost": 0.2,
+          "exit_cost": 0.2,
+          "basis_cost": 0.0,
+          "net_pnl": -0.1514,
+          "roi_pct": -0.1514,
+          "max_drawdown_pct": 0.0
+        },
+        "classic": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        },
+        "full": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        }
+      },
+      {
+        "symbol": "ETHUSDT",
+        "fold": 2,
+        "train_end": 180,
+        "test_start": 180,
+        "test_end": 225,
+        "simple": {
+          "trades": 6,
+          "funding_pnl": 0.2535,
+          "entry_cost": 0.24,
+          "exit_cost": 0.24,
+          "basis_cost": 0.0,
+          "net_pnl": -0.2265,
+          "roi_pct": -0.2265,
+          "max_drawdown_pct": 0.0
+        },
+        "classic": {
+          "trades": 1,
+          "funding_pnl": -0.0034,
+          "entry_cost": 0.04,
+          "exit_cost": 0.04,
+          "basis_cost": 0.0,
+          "net_pnl": -0.0834,
+          "roi_pct": -0.0834,
+          "max_drawdown_pct": 0.0
+        },
+        "full": {
+          "trades": 1,
+          "funding_pnl": -0.0034,
+          "entry_cost": 0.04,
+          "exit_cost": 0.04,
+          "basis_cost": 0.0,
+          "net_pnl": -0.0834,
+          "roi_pct": -0.0834,
+          "max_drawdown_pct": 0.0
+        }
+      },
+      {
+        "symbol": "ETHUSDT",
+        "fold": 3,
+        "train_end": 225,
+        "test_start": 225,
+        "test_end": 270,
+        "simple": {
+          "trades": 6,
+          "funding_pnl": 0.2128,
+          "entry_cost": 0.24,
+          "exit_cost": 0.24,
+          "basis_cost": 0.03,
+          "net_pnl": -0.2972,
+          "roi_pct": -0.2972,
+          "max_drawdown_pct": 0.0
+        },
+        "classic": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        },
+        "full": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        }
+      },
+      {
+        "symbol": "SOLUSDT",
+        "fold": 0,
+        "train_end": 90,
+        "test_start": 90,
+        "test_end": 135,
+        "simple": {
+          "trades": 2,
+          "funding_pnl": 0.3981,
+          "entry_cost": 0.08,
+          "exit_cost": 0.08,
+          "basis_cost": 0.0,
+          "net_pnl": 0.2381,
+          "roi_pct": 0.2381,
+          "max_drawdown_pct": 0.0
+        },
+        "classic": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        },
+        "full": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        }
+      },
+      {
+        "symbol": "SOLUSDT",
+        "fold": 1,
+        "train_end": 135,
+        "test_start": 135,
+        "test_end": 180,
+        "simple": {
+          "trades": 2,
+          "funding_pnl": 0.417,
+          "entry_cost": 0.08,
+          "exit_cost": 0.08,
+          "basis_cost": 0.0,
+          "net_pnl": 0.257,
+          "roi_pct": 0.257,
+          "max_drawdown_pct": 16.2852
+        },
+        "classic": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        },
+        "full": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        }
+      },
+      {
+        "symbol": "SOLUSDT",
+        "fold": 2,
+        "train_end": 180,
+        "test_start": 180,
+        "test_end": 225,
+        "simple": {
+          "trades": 6,
+          "funding_pnl": 0.2814,
+          "entry_cost": 0.24,
+          "exit_cost": 0.24,
+          "basis_cost": 0.0,
+          "net_pnl": -0.1986,
+          "roi_pct": -0.1986,
+          "max_drawdown_pct": 1720.6127
+        },
+        "classic": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        },
+        "full": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        }
+      },
+      {
+        "symbol": "SOLUSDT",
+        "fold": 3,
+        "train_end": 225,
+        "test_start": 225,
+        "test_end": 270,
+        "simple": {
+          "trades": 3,
+          "funding_pnl": 0.3587,
+          "entry_cost": 0.12,
+          "exit_cost": 0.12,
+          "basis_cost": 0.0,
+          "net_pnl": 0.1187,
+          "roi_pct": 0.1187,
+          "max_drawdown_pct": 41.5778
+        },
+        "classic": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        },
+        "full": {
+          "trades": 0,
+          "funding_pnl": 0,
+          "entry_cost": 0,
+          "exit_cost": 0,
+          "basis_cost": 0,
+          "net_pnl": 0,
+          "roi_pct": 0.0,
+          "max_drawdown_pct": 0.0
+        }
+      }
+    ],
+    "config": {
+      "symbols": [
+        "BTCUSDT",
+        "ETHUSDT",
+        "SOLUSDT"
+      ],
+      "days": 90,
+      "folds": 8,
+      "notional": 100.0,
+      "entry_fee": 0.0004,
+      "exit_fee": 0.0004,
+      "min_hold_days": 7.0,
+      "max_hold_days": 30.0,
+      "use_testnet": true
+    },
+    "gates": {
+      "pnl_positive": false,
+      "beats_simple": true,
+      "beats_classic": false,
+      "min_trades": false
+    },
+    "all_pass": false
+  }
+}
