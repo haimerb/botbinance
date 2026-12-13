@@ -107,8 +107,8 @@ def test_build_risk_manager_uses_user_config(runner):
 
 def test_get_or_create_risk_manager_caches(runner):
     cfg = {"symbols": ["BTCUSDT"], "stop_loss_pct": 0.02}
-    rm1 = runner._get_or_create_risk_manager("BTCUSDT", cfg)
-    rm2 = runner._get_or_create_risk_manager("BTCUSDT", cfg)
+    rm1 = runner._get_or_create_risk_manager("BTCUSDT", cfg, None)
+    rm2 = runner._get_or_create_risk_manager("BTCUSDT", cfg, None)
     assert rm1 is rm2
 
 
